@@ -1,18 +1,20 @@
+import 'package:fluey/core/di/providers.dart';
 import 'package:fluey/reusable_component/app_scaffold.dart';
 import 'package:fluey/reusable_component/button.dart';
 import 'package:fluey/reusable_component/stat_card.dart';
 import 'package:fluey/model/enrollment_item.dart';
 import 'package:fluey/view/center_list.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class Dashboard extends StatefulWidget {
+class Dashboard extends ConsumerStatefulWidget {
   const Dashboard({super.key});
 
   @override
-  State<Dashboard> createState() => _DashboardState();
+  ConsumerState<Dashboard> createState() => _DashboardState();
 }
 
-class _DashboardState extends State<Dashboard> {
+class _DashboardState extends ConsumerState<Dashboard> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
 
@@ -68,6 +70,10 @@ class _DashboardState extends State<Dashboard> {
   }
 
   void _openCenterList() {
+    final canManageCenters =
+        ref.read(authProvider).session?.roleStrategy.canManageCenters() ?? false;
+    if (!canManageCenters) return;
+
     Navigator.of(context).push(
       PageRouteBuilder<void>(
         pageBuilder: (context, animation, secondaryAnimation) =>
@@ -93,6 +99,9 @@ class _DashboardState extends State<Dashboard> {
   }
 
   PreferredSizeWidget _buildAppBar() {
+    final roleLabel =
+        ref.watch(authProvider).session?.roleStrategy.label ?? 'Super Admin';
+
     return AppBar(
       backgroundColor: Colors.transparent,
       elevation: 0,
@@ -125,18 +134,22 @@ class _DashboardState extends State<Dashboard> {
             children: [
               Row(
                 mainAxisSize: MainAxisSize.min,
-                children: const [
+                children: [
                   Text(
-                    'SUPER ADMIN',
-                    style: TextStyle(
+                    roleLabel.toUpperCase(),
+                    style: const TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
                       color: Color(0xFF475467),
                     ),
                   ),
-                  SizedBox(width: 4),
-                  Icon(Icons.circle, size: 6, color: Color(0xFFF59E0B)),
+                  const SizedBox(width: 4),
+                  const Icon(
+                    Icons.circle,
+                    size: 6,
+                    color: Color(0xFFF59E0B),
+                  ),
                 ],
               ),
               const Text(
@@ -186,6 +199,8 @@ class _DashboardState extends State<Dashboard> {
   @override
   Widget build(BuildContext context) {
     final statCardWidth = (MediaQuery.sizeOf(context).width - 44) / 2;
+    final canManageCenters =
+        ref.watch(authProvider).session?.roleStrategy.canManageCenters() ?? false;
 
     return AppScaffold(
       appBar: _buildAppBar(),
@@ -326,8 +341,10 @@ class _DashboardState extends State<Dashboard> {
             const SizedBox(height: 14),
 
             // Registered Centers Banner Card
-            _buildRegisteredCentersCard(),
-            const SizedBox(height: 14),
+            if (canManageCenters) ...[
+              _buildRegisteredCentersCard(),
+              const SizedBox(height: 14),
+            ],
 
             // Quick Actions Row
             Row(

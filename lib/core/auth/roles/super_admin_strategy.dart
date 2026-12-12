@@ -28,6 +28,23 @@ class SuperAdminStrategy implements RoleStrategy {
   bool canViewAdmissions() => true;
 }
 
+class PrincipalStrategy extends RoleStrategy {
+  @override
+  UserRole get role => UserRole.principal;
+
+  @override
+  String get label => 'Principal';
+
+  @override
+  String get defaultLoginMode => 'user';
+
+  @override
+  Widget buildHomeScreen() => const HomeScreen();
+
+  @override
+  bool canManageCenters() => false;
+}
+
 class CenterOwnerStrategy implements RoleStrategy {
   @override
   UserRole get role => UserRole.centerOwner;
@@ -39,7 +56,7 @@ class CenterOwnerStrategy implements RoleStrategy {
   String get defaultLoginMode => 'user';
 
   @override
-  Widget buildHomeScreen() => const CenterOwnerDashboardScreen();
+  Widget buildHomeScreen() => const HomeScreen();
 
   @override
   bool canManageCenters() => false;
@@ -62,7 +79,7 @@ class AdminStrategy implements RoleStrategy {
   String get defaultLoginMode => 'user';
 
   @override
-  Widget buildHomeScreen() => const AdminDashboardScreen();
+  Widget buildHomeScreen() => const HomeScreen();
 
   @override
   bool canManageCenters() => false;

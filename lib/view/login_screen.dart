@@ -47,7 +47,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final success = await ref.read(authProvider.notifier).login(
           email: email,
           password: password,
-          mode: 'super_admin',
         );
 
     if (!mounted) return;

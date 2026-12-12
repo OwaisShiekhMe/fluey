@@ -10,6 +10,8 @@ class RoleFactory {
     switch (role) {
       case UserRole.superAdmin:
         return SuperAdminStrategy();
+      case UserRole.principal:
+        return PrincipalStrategy();
       case UserRole.centerOwner:
         return CenterOwnerStrategy();
       case UserRole.admin:

@@ -1,6 +1,7 @@
 // lib/core/auth/user_role.dart
 enum UserRole {
   superAdmin('super_admin'),
+  principal('principal'),
   centerOwner('center_owner'),
   admin('admin');
 
@@ -11,6 +12,8 @@ enum UserRole {
     switch (value?.toLowerCase().trim()) {
       case 'super_admin':
         return UserRole.superAdmin;
+      case 'principal':
+        return UserRole.principal;
       case 'center_owner':
         return UserRole.centerOwner;
       case 'admin':

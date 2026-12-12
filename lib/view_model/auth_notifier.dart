@@ -37,7 +37,7 @@ class AuthNotifier extends Notifier<AuthState> {
   Future<bool> login({
     required String email,
     required String password,
-    String mode = 'super_admin',
+    String? mode,
   }) async {
     state = state.copyWith(isLoading: true, clearError: true);
 
